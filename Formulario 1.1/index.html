@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self' data: blob: filesystem:;
+    connect-src 'self' https://webto.salesforce.com http://localhost:8080;
+    script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com;
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' data: blob:;
+    media-src 'self' blob:;
+    frame-src 'self' data: blob:;
+    form-action 'self' https://webto.salesforce.com;
+  ">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creación Soporte CS 7</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-r from-white-100 to-white-300 min-h-screen flex items-center justify-center p-6">
+  <div class="bg-white shadow-2xl rounded-3xl p-8 max-w-lg w-full border border-blue-100">
+    <!-- Encabezado -->
+    <div class="text-center mb-8">
+      <div class="flex flex-col items-center w-full bg-blue-600 rounded-2xl py-4 mb-3 shadow">
+        <span class="text-4xl mb-2">🛠️</span>
+        <h1 class="text-3xl font-extrabold text-white tracking-wide">Solicitud de Soporte</h1>
+      </div>
+      <p class="block font-semibold text-gray-800 text-base">COMPLETA EL FORMULARIO PARA CREAR UN CASO</p>
+    </div>
+
+    <form id="caseForm"
+      action="https://webto.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8&orgId=00Dj0000001oges"
+      method="POST">
+      <input type=hidden name="orgid" value="00Dj0000001oges">
+      <input type="hidden" name="retURL" value="">
+      <input type="hidden" id="recordType" name="recordType" value="0125b0000010XXp">
+
+      <!-- Hidden campos importantes (subject + description + campo personalizado ASC) -->
+      <input type="hidden" id="subject" name="subject" value="">
+      <textarea id="description" name="description" style="display:none"></textarea>
+      <input type="hidden" id="00N0a00000DJl7g" name="00N0a00000DJl7g" value="">
+
+      <!-- Correo electrónico Web -->
+      <div>
+        <label class="block font-semibold mb-1 text-gray-700">Correo de contacto</label>
+        <input type="email" name="email" id="SuppliedEmail" required
+          class="w-full border border-blue-200 rounded-lg p-3 focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none transition"
+          placeholder="correo@empresa.com" />
+      </div>
+
+      <!-- Centro de servicio -->
+      <div>
+        <label class="block font-semibold mb-1 text-White-700">Nombre ASC / Código</label>
+        <input type="text" name="centro_servicio" id="centro_servicio" required
+          class="w-full border border-blue-200 rounded-lg p-3 focus:ring-2 focus:ring-blue-300 focus:border-blue-300 outline-none transition"
+          placeholder="Ej: Bogotá-01" />
+      </div>
+
+      <!-- Tipo de soporte -->
+      <div>
+        <label class="block font-semibold mb-1 text-White-700">Tipo de soporte</label>
+        <select name="tipo_soporte" id="tipo_soporte"
+          class="w-full border border-blue-200 rounded-lg p-3 focus:ring-2 focus:ring-blue-300 focus:border-blue-300 outline-none transition"
+          required>
+          <option value="">Selecciona una opción</option>
+          <option value="desbloqueo_cuenta">Desbloqueo de cuenta</option>
+          <option value="desbloqueo_mfa">Desbloqueo de MFA</option>
+          <option value="usuarios_gspn">Usuarios GSPN</option>
+          <option value="modificar_perfil_gspn">Modificar perfil GSPN</option>
+          <option value="creacion_usuario_cs">Creación usuario CS Portal</option>
+          <option value="creacion_modelo_sf">Creación modelo Salesforce</option>
+          <option value="soporte_salesforce">Soporte Salesforce</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+
+      <br>
+
+      <!-- Secciones dinámicas -->
+      <!-- Desbloqueo de cuenta -->
+      <div id="seccion_cuenta" class="hidden space-y-2">
+        <label class="block font-semibold mb-1">ID de usuario</label>
+        <input type="text" name="usuario_id_cuenta" required class="w-full border rounded-lg p-2" />
+        <label class="block font-semibold mb-1">Razón de bloqueo</label>
+        <textarea name="razon_bloqueo" required class="w-full border rounded-lg p-2" rows="3"></textarea>
+      </div>
+
+      <!-- Desbloqueo MFA -->
+      <div id="seccion_mfa" class="hidden space-y-2">
+        <div class="flex items-center space-x-3">
+          <p class="text-gray-700 mb-0">Solicitaste la eliminación desde el GSPN.</p>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" value="" class="sr-only peer">
+            <div
+              class="relative w-11 h-6 bg-gray-200 rounded-full peer-checked:bg-blue-600 after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all">
+            </div>
+          </label>
+        </div>
+        <label class="block font-semibold mb-1">ID de usuario</label>
+        <input type="text" name="usuario_id_mfa" required class="w-full border rounded-lg p-2" />
+        <p class="text-sm text-gray-600 bg-gray-100 p-2 rounded-lg">
+          En promedio se demora 1 a 2 días hábiles esta solicitud, te informaremos al correo cuando se complete el
+          proceso.
+        </p>
+      </div>
+
+      <!-- Modificar Perfil GSPN -->
+      <div id="seccion_modificar_gspn" class="hidden space-y-2">
+        <label class="block font-semibold mb-1">ID de usuario a modificar</label>
+        <input type="text" name="usuario_id_modificar" required class="w-full border rounded-lg p-2" />
+        <label class="block font-semibold mb-1">Describe los cambios</label>
+        <textarea name="detalle_modificacion" required class="w-full border rounded-lg p-2" rows="3"></textarea>
+        <label class="block font-semibold mb-1">Adjunta evidencia</label>
+        <input type="file" name="evidencia_modificacion" multiple accept=".pdf,.jpg,.png" />
+      </div>
+
+      <!-- Creación Usuario CS Portal -->
+      <div id="seccion_creacion_usuario_cs" class="hidden space-y-2">
+        <label class="block font-semibold mb-1">Nombre completo</label>
+        <input type="text" name="nombre_completo_cs" required class="w-full border rounded-lg p-2" />
+        <label class="block font-semibold mb-1">Correo vinculado</label>
+        <input type="email" name="correo_vinculado_cs" required class="w-full border rounded-lg p-2" />
+        <label class="block font-semibold mb-1">Rol</label>
+        <select name="rol_cs" class="w-full border rounded-lg p-2" required>
+          <option value="">Seleccione un rol</option>
+          <option value="VOC Office">VOC Office</option>
+          <option value="Customer Experience Support">Customer Experience Support</option>
+          <option value="Service Operation">Service Operation</option>
+          <option value="Parts Operation">Parts Operation</option>
+          <option value="Service Administration">Service Administration</option>
+          <option value="CS Intern">CS Intern</option>
+        </select>
+      </div>
+
+      <!-- Creación Modelo SF -->
+      <div id="seccion_creacion_modelo_sf" class="hidden space-y-2">
+        <label class="block font-semibold mb-1">ID del modelo</label>
+        <input type="text" name="id_modelo_sf" required class="w-full border rounded-lg p-2" />
+      </div>
+
+      <!-- Soporte Salesforce -->
+      <div id="seccion_soporte_sf" class="hidden space-y-2">
+        <label class="block font-semibold mb-1">Contexto</label>
+        <textarea name="contexto_sf" required class="w-full border rounded-lg p-2" rows="3"></textarea>
+        <label class="block font-semibold mb-1">Adjuntar evidencias</label>
+        <input type="file" name="evidencias_sf" accept=".pdf,.jpg,.png" multiple />
+      </div>
+
+      <!-- Otro -->
+      <div id="seccion_otro" class="hidden space-y-2">
+        <label class="block font-semibold mb-1">Describe el soporte</label>
+        <textarea name="contexto_otro" required class="w-full border rounded-lg p-2" rows="3"></textarea>
+        <label class="block font-semibold mb-1">Adjuntar evidencias</label>
+        <input type="file" name="evidencias_otro" accept=".pdf,.jpg,.png" multiple />
+      </div>
+
+      <!-- Usuarios GSPN -->
+      <div id="seccion_usuarios_gspn" class="hidden space-y-2">
+        <button type="button" id="btnAgregarUsuario"
+          class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg mb-4">
+          Agregar Usuario GSPN
+        </button>
+
+        <!-- Lista de usuarios -->
+        <div id="listaUsuarios" class="space-y-2"></div>
+
+        <!-- Contador de usuarios -->
+        <p class="text-sm text-gray-600 mt-2">
+          Usuarios agregados: <span id="contadorUsuarios">0</span>/5
+        </p>
+
+        <!-- Modal para el formulario -->
+        <div id="modalFormulario"
+          class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+          <div class="bg-white p-6 rounded-lg w-full max-w-2xl max-h-[90vh] overflow-y-auto relative">
+            <iframe id="formularioFrame" src="formulario.html" class="w-full h-[800px] border-0"sandbox="allow-scripts allow-forms allow-same-origin"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <br><br>
+
+      <!-- Botón principal -->
+      <button type="submit"
+        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold p-3 rounded-xl shadow-md transition-transform transform hover:scale-105">
+        Enviar solicitud
+      </button>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Elementos principales
+      const form = document.getElementById('caseForm');
+      const tipoSoporte = document.getElementById('tipo_soporte');
+      if (!form || !tipoSoporte) return;
+
+      // Mapeo de secciones (si alguna no existe, la ignoramos)
+      const secciones = {
+        desbloqueo_cuenta: document.getElementById('seccion_cuenta'),
+        desbloqueo_mfa: document.getElementById('seccion_mfa'),
+        usuarios_gspn: document.getElementById('seccion_usuarios_gspn'),
+        modificar_perfil_gspn: document.getElementById('seccion_modificar_gspn'),
+        creacion_usuario_cs: document.getElementById('seccion_creacion_usuario_cs'),
+        creacion_modelo_sf: document.getElementById('seccion_creacion_modelo_sf'),
+        soporte_salesforce: document.getElementById('seccion_soporte_sf'),
+        otro: document.getElementById('seccion_otro'),
+      };
+
+      // Guardamos qué inputs originalmente eran required para cada sección
+      Object.values(secciones).forEach(sec => {
+        if (!sec) return;
+        sec.querySelectorAll('[required]').forEach(el => el.setAttribute('data-required', 'true'));
+        // asegurar que inicien ocultas
+        sec.classList.add('hidden');
+      });
+
+      // Función para mostrar/ocultar secciones
+      function mostrarSeccion(valor) {
+        Object.values(secciones).forEach(sec => {
+          if (!sec) return;
+          sec.classList.add('hidden');
+          // quitamos required en todas
+          sec.querySelectorAll('[required]').forEach(el => el.removeAttribute('required'));
+        });
+
+        const sec = secciones[valor];
+        if (sec) {
+          sec.classList.remove('hidden');
+          sec.querySelectorAll('[data-required="true"]').forEach(el => el.setAttribute('required', 'true'));
+        }
+      }
+
+      // Event: cambio de tipo de soporte
+      tipoSoporte.addEventListener('change', function (e) {
+        mostrarSeccion(e.target.value);
+      });
+
+      // Manejo archivos GSPN
+      let selectedFiles = [];
+      const addFilesBtn = document.getElementById('add_files_btn');
+      const fileInput = document.getElementById('gspn_file_input');
+      const fileList = document.getElementById('gspn_file_list');
+
+      if (addFilesBtn && fileInput) {
+        addFilesBtn.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (event) => {
+          const newFiles = Array.from(event.target.files || []);
+          selectedFiles = [...selectedFiles, ...newFiles];
+          fileInput.value = '';
+          renderFileList();
+        });
+      }
+
+      function renderFileList() {
+        if (!fileList) return;
+        fileList.innerHTML = '';
+        selectedFiles.forEach((file, index) => {
+          const li = document.createElement('li');
+          li.classList.add('flex', 'justify-between', 'items-center', 'bg-gray-100', 'p-2', 'rounded-lg');
+          li.innerHTML = `
+            <span class="truncate w-3/4">${file.name}</span>
+            <button type="button" class="text-red-600 hover:underline" data-index="${index}">Eliminar</button>
+          `;
+          fileList.appendChild(li);
+        });
+
+        fileList.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const index = Number(e.target.getAttribute('data-index'));
+            if (!isNaN(index)) {
+              selectedFiles.splice(index, 1);
+              renderFileList();
+            }
+          });
+        });
+      }
+
+      // Envío del formulario
+      form.addEventListener('submit', function (e) {
+        try {
+
+          let suppliedEmailEl = document.getElementById('SuppliedEmail');
+          if (!suppliedEmailEl) {
+            // Si no existe, lo creamos dinámicamente
+            suppliedEmailEl = document.createElement('input');
+            suppliedEmailEl.type = 'hidden';
+            suppliedEmailEl.name = 'SuppliedEmail';
+            suppliedEmailEl.id = 'SuppliedEmail';
+            form.appendChild(suppliedEmailEl);
+          }
+          // Asignar el valor del input de correo al hidden input
+          suppliedEmailEl.value = SuppliedEmail.value;
+
+          // Forzar tipo de registro "Help Desk"
+          let recordTypeInput = document.getElementById('recordType');
+          if (!recordTypeInput) {
+            recordTypeInput = document.createElement('input');
+            recordTypeInput.type = 'hidden';
+            recordTypeInput.name = 'recordType';
+            recordTypeInput.id = 'recordType';
+            form.appendChild(recordTypeInput);
+          }
+          recordTypeInput.value = '0125b0000010XXp';
+
+          // Quitamos requireds de secciones ocultas (por seguridad)
+          Object.values(secciones).forEach(sec => {
+            if (!sec) return;
+            if (sec.classList.contains('hidden')) {
+              sec.querySelectorAll('[required]').forEach(el => el.removeAttribute('required'));
+            }
+          });
+
+          // Construcción de description
+          const tipoTexto = tipoSoporte.options[tipoSoporte.selectedIndex]?.text || '';
+          const centroServicio = (document.getElementById('centro_servicio') || { value: '' }).value;
+          let descripcion = `Correo de contacto: ${SuppliedEmail.value}\nASC / Código: ${centroServicio}\nTipo de soporte: ${tipoTexto}\n`;
+
+          // Añadimos según tipo
+          switch (tipoSoporte.value) {
+            case 'desbloqueo_cuenta': {
+              const usuario = (document.querySelector('[name="usuario_id_cuenta"]') || { value: '' }).value;
+              const razon = (document.querySelector('[name="razon_bloqueo"]') || { value: '' }).value;
+              descripcion += `ID de usuario: ${usuario}\nRazón de bloqueo: ${razon}\n`;
+              break;
+            }
+            case 'desbloqueo_mfa': {
+              const usuario = (document.querySelector('[name="usuario_id_mfa"]') || { value: '' }).value;
+              descripcion += `ID de usuario: ${usuario}\n`;
+              break;
+            }
+            case 'usuarios_gspn': {
+              descripcion += `Adjuntos: ${selectedFiles.length} archivos seleccionados\n`;
+              break;
+            }
+            case 'modificar_perfil_gspn': {
+              const idmod = (document.querySelector('[name="usuario_id_modificar"]') || { value: '' }).value;
+              const detalle = (document.querySelector('[name="detalle_modificacion"]') || { value: '' }).value;
+              descripcion += `ID usuario a modificar: ${idmod}\nCambios solicitados: ${detalle}\n`;
+              break;
+            }
+            case 'creacion_usuario_cs': {
+              const nombre = (document.querySelector('[name="nombre_completo_cs"]') || { value: '' }).value;
+              const correoV = (document.querySelector('[name="correo_vinculado_cs"]') || { value: '' }).value;
+              const rol = (document.querySelector('[name="rol_cs"]') || { value: '' }).value;
+              descripcion += `Nombre completo: ${nombre}\nCorreo vinculado: ${correoV}\nRol: ${rol}\n`;
+              break;
+            }
+            case 'creacion_modelo_sf': {
+              const idModelo = (document.querySelector('[name="id_modelo_sf"]') || { value: '' }).value;
+              descripcion += `ID del modelo: ${idModelo}\n`;
+              break;
+            }
+            case 'soporte_salesforce': {
+              const contexto = (document.querySelector('[name="contexto_sf"]') || { value: '' }).value;
+              descripcion += `Contexto: ${contexto}\n`;
+              break;
+            }
+            case 'otro': {
+              const ctx = (document.querySelector('[name="contexto_otro"]') || { value: '' }).value;
+              descripcion += `Descripción: ${ctx}\n`;
+              break;
+            }
+            default:
+            // nada adicional
+          }
+
+          // Asignar description y subject (crea si no existen)
+          let descInput = document.getElementById('description');
+          if (!descInput) {
+            descInput = document.createElement('textarea');
+            descInput.name = 'description';
+            descInput.id = 'description';
+            descInput.style.display = 'none';
+            form.appendChild(descInput);
+          }
+          descInput.value = descripcion.trim();
+
+          let subjectInput = document.getElementById('subject');
+          if (!subjectInput) {
+            subjectInput = document.createElement('input');
+            subjectInput.type = 'hidden';
+            subjectInput.name = 'subject';
+            subjectInput.id = 'subject';
+            form.appendChild(subjectInput);
+          }
+          subjectInput.value = tipoTexto;
+
+
+          // Si quieres enviar archivos vía Email-to-Case, deberás manejar el envío por server (no se envían por form estándar web-to-case).
+          // Dejar que el submit continúe (no hacemos e.preventDefault aquí)
+        } catch (err) {
+          // Si algo falla, prevenimos el submit y mostramos error
+          e.preventDefault();
+          console.error('Error al preparar el formulario:', err);
+          alert('Ocurrió un error preparando el formulario. Revisa la consola del navegador.');
+        }
+      });
+
+      // Menú de plantillas (defensivo)
+      const btnPlantillas = document.getElementById('btn_plantillas');
+      const menuPlantillas = document.getElementById('menu_plantillas');
+      if (btnPlantillas && menuPlantillas) {
+        btnPlantillas.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          menuPlantillas.classList.toggle('hidden');
+        });
+        document.addEventListener('click', function (ev) {
+          if (!btnPlantillas.contains(ev.target) && !menuPlantillas.contains(ev.target)) {
+            menuPlantillas.classList.add('hidden');
+          }
+        });
+      }
+
+      // === GESTIÓN DE USUARIOS GSPN ===
+      const btnAgregarUsuario = document.getElementById('btnAgregarUsuario');
+      const modalFormulario = document.getElementById('modalFormulario');
+      const listaUsuarios = document.getElementById('listaUsuarios');
+      const contadorUsuarios = document.getElementById('contadorUsuarios');
+      const formularioFrame = document.getElementById('formularioFrame');
+
+      let usuarios = [];
+
+      // --- Abrir modal ---
+      btnAgregarUsuario.addEventListener('click', () => {
+        if (usuarios.length >= 5) {
+          alert('Has alcanzado el límite máximo de 5 usuarios.');
+          return;
+        }
+        modalFormulario.classList.remove('hidden');
+      });
+
+      // --- Recibir datos del formulario ---
+      window.addEventListener('message', function(event) {
+        if (event.data.type === 'usuarioGSPN') {
+          const usuario = event.data.usuario;
+          const editIndex = event.data.index;
+          
+          if (editIndex !== null && editIndex !== undefined) {
+            usuarios[editIndex] = usuario;
+          } else {
+            usuarios.push(usuario);
+          }
+          
+          actualizarListaUsuarios();
+          modalFormulario.classList.add('hidden');
+        } else if (event.data.type === 'cerrarModal') {
+          modalFormulario.classList.add('hidden');
+        }
+      });
+
+      // --- Mostrar lista de usuarios ---
+      function actualizarListaUsuarios() {
+        listaUsuarios.innerHTML = '';
+
+        usuarios.forEach((usuario, index) => {
+          const div = document.createElement('div');
+          div.classList.add("p-3", "bg-white", "rounded", "shadow", "border", "mb-2");
+
+          div.innerHTML = `
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-sm text-gray-600"><strong>Nombre:</strong> ${usuario.nombre}</p>
+                <p class="text-sm text-gray-600"><strong>Correo:</strong> ${usuario.correo}</p>
+                <p class="text-sm text-gray-600"><strong>Identificación:</strong> ${usuario.identificacion}</p>
+              </div>
+              <div class="flex flex-col space-y-2">
+                <button type="button" class="text-blue-600 hover:text-blue-800 text-sm font-semibold"
+                        onclick="editarUsuario(${index})">Editar</button>
+                <button type="button" class="text-red-600 hover:text-red-800 text-sm font-semibold"
+                        onclick="eliminarUsuario(${index})">Eliminar</button>
+              </div>
+            </div>
+          `;
+          listaUsuarios.appendChild(div);
+        });
+
+        contadorUsuarios.textContent = usuarios.length;
+        btnAgregarUsuario.disabled = usuarios.length >= 5;
+      }
+
+      // --- Definir las funciones globales para editar y eliminar ---
+      window.eliminarUsuario = function (index) {
+        usuarios.splice(index, 1);
+        actualizarListaUsuarios();
+      };
+
+      window.editarUsuario = function (index) {
+        const usuario = usuarios[index];
+        modalFormulario.classList.remove('hidden');
+        setTimeout(() => {
+          formularioFrame.contentWindow.postMessage({
+            type: 'editarUsuarioGSPN',
+            usuario: usuario,
+            index: index
+          }, '*');
+        }, 300); // Pequeño retraso para asegurar que el iframe esté listo
+      };
+    });
+  </script>
+</body>
+
+</html>

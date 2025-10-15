@@ -1,0 +1,20 @@
+runtime: python39
+env: standard
+
+handlers:
+  # 1️⃣ Servir archivos estáticos (HTML, JS, CSS, imágenes, etc.)
+  - url: /(.*\.(html|js|css|png|jpg|jpeg|gif|ico|pdf))
+    static_files: \1
+    upload: (.*\.(html|js|css|png|jpg|jpeg|gif|ico|pdf))
+    http_headers:
+      Access-Control-Allow-Origin: "*"
+      X-Content-Type-Options: "nosniff"
+
+  # 2️⃣ Catch-all: sirve el index.html (para SPA o rutas sin archivo físico)
+  - url: /.*
+    static_files: index.html
+    upload: index.html
+    http_headers:
+      Access-Control-Allow-Origin: "*"
+
+

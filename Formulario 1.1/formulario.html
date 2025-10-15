@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario Creación de Usuarios</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-2xl min-h-[800px] transition-all duration-300">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-2xl font-semibold text-gray-800 text-center">Creación de Usuarios - GSPN</h2>
+      <!-- Botón cerrar mejorado y reposicionado -->
+      <button id="iframe_close_btn" type="button" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg">
+        Cerrar
+      </button>
+    </div>
+
+    <form id="formUsuarios" class="space-y-2">
+      <!-- Nombre ASC -->
+      <div>
+        <label class="block font-semibold text-gray-800 mb-1">Nombre ASC</label>
+        <input type="text" name="nombreasc" required
+          class="mt-1 w-full border border-gray-400 rounded-lg shadow-sm bg-gray-50 p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+      </div>
+
+      <!-- Correo Electrónico -->
+      <div>
+        <label class="block font-semibold text-gray-800 mb-1">Correo Electrónico</label>
+        <input type="email" name="correo" required
+          class="mt-1 w-full border border-gray-400 rounded-lg shadow-sm bg-gray-50 p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+      </div>
+
+      <!-- Nombres y Apellidos -->
+      <div>
+        <label class="block font-semibold text-gray-800 mb-1">Nombres y Apellidos</label>
+        <input type="text" name="nombre" required
+          class="mt-1 w-full border border-gray-400 rounded-lg shadow-sm bg-gray-50 p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+      </div>
+
+      <!-- Fila: Identificación y Código ASC -->
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block font-semibold text-gray-800 mb-1">N° Identificación</label>
+          <input type="number" name="identificacion" required
+            class="mt-1 w-full border border-gray-400 rounded-lg shadow-sm bg-gray-50 p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-800 mb-1">Código ASC</label>
+          <input type="text" name="codigoasc" required
+            class="mt-1 w-full border border-gray-400 rounded-lg shadow-sm bg-gray-50 p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-800 mb-1">Ciudad</label>
+          <input type="text" name="ciudad" required
+            class="mt-1 w-full border border-gray-400 rounded-lg shadow-sm bg-gray-50 p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-800 mb-1">Código Ingeniero</label>
+          <input type="text" name="codigoingeniero" required
+            class="mt-1 w-full border border-gray-400 rounded-lg shadow-sm bg-gray-50 p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+      </div>
+
+      <!-- Perfil de usuario -->
+      <div>
+        <label class="block font-semibold text-gray-800 mb-1">Perfil de usuario</label>
+        <select id="perfilSelect" name="perfilselect" required
+          class="mt-1 w-full border border-gray-400 rounded-lg shadow-sm bg-gray-50 p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          <option value="" disabled selected>Seleccione un perfil</option>
+          <option value="tecnico">Técnico</option>
+          <option value="administrador">Administrador</option>
+          <option value="admon_partes">Admon.Partes</option>
+          <option value="galaxy_consultant">Galaxy Consultant</option>
+          <option value="tracking">Tracking</option>
+          <option value="triage">Triage</option>
+          <option value="garantias">Garantías</option>
+        </select>
+      </div>
+
+      <!-- Sublista dependiente del perfil -->
+      <div id="sublistaOpciones" class="hidden mt-4 p-4 bg-gray-50 border border-gray-300 rounded-lg">
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">Opciones</h3>
+        <div class="flex flex-col space-y-2 mb-4">
+          <label class="inline-flex items-center"><input type="checkbox" name="opciones" value="OQC"
+              class="form-checkbox text-blue-600"><span class="ml-2 text-gray-700">OQC</span></label>
+          <label class="inline-flex items-center"><input type="checkbox" name="opciones" value="Ventas Accesorios"
+              class="form-checkbox text-blue-600"><span class="ml-2 text-gray-700">Ventas Accesorios</span></label>
+        </div>
+
+        <h3 class="text-lg font-semibold text-gray-800 mb-2">Módulos</h3>
+        <div class="flex flex-col space-y-2">
+          <label class="inline-flex items-center"><input type="checkbox" name="modulos" value="Conocimiento"
+              class="form-checkbox text-blue-600"><span class="ml-2 text-gray-700">Conocimiento</span></label>
+          <label class="inline-flex items-center"><input type="checkbox" name="modulos" value="Entrenamiento"
+              class="form-checkbox text-blue-600"><span class="ml-2 text-gray-700">Entrenamiento</span></label>
+          <label class="inline-flex items-center"><input type="checkbox" name="modulos" value="Negocios"
+              class="form-checkbox text-blue-600"><span class="ml-2 text-gray-700">Negocios</span></label>
+          <label class="inline-flex items-center"><input type="checkbox" name="modulos" value="Soporte"
+              class="form-checkbox text-blue-600"><span class="ml-2 text-gray-700">Soporte</span></label>
+        </div>
+      </div>
+
+      <!-- Roles -->
+      <div>
+        <label class="block font-semibold text-gray-800 mb-1">Roles</label>
+        <select id="rolesSelect" name="roles" required
+          class="mt-1 w-full border border-gray-400 rounded-lg shadow-sm bg-gray-50 p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          <option value="" disabled selected>Seleccione un rol</option>
+          <option value="administrativos">Roles Administrativos</option>
+          <option value="tecnicos">Técnicos</option>
+        </select>
+      </div>
+
+
+      <!-- Sublista dependiente de Roles -->
+      <div id="sublistaRoles" class="hidden mt-3 p-3 bg-gray-50 border border-gray-300 rounded-lg">
+        <h3 class="text-md font-semibold text-gray-800 mb-2">Opciones de Rol</h3>
+        <div class="flex flex-col space-y-1">
+          <label class="inline-flex items-center"><input type="checkbox" value="Administrador ASC"
+              class="form-checkbox text-blue-600"><span class="ml-2 text-gray-700">Administrador ASC</span></label>
+          <label class="inline-flex items-center"><input type="checkbox" value="Administrador Partes"
+              class="form-checkbox text-blue-600"><span class="ml-2 text-gray-700">Administrador Partes</span></label>
+          <label class="inline-flex items-center"><input type="checkbox" value="Cobros Garantías"
+              class="form-checkbox text-blue-600"><span class="ml-2 text-gray-700">Cobros/Garantías</span></label>
+          <label class="inline-flex items-center"><input type="checkbox" value="Tracking Triage"
+              class="form-checkbox text-blue-600"><span class="ml-2 text-gray-700">Tracking/Triage</span></label>
+          <label class="inline-flex items-center"><input type="checkbox" value="In Shop Service"
+              class="form-checkbox text-blue-600"><span class="ml-2 text-gray-700">In Shop Service</span></label>
+          <label class="inline-flex items-center"><input type="checkbox" value="Administrador IM"
+              class="form-checkbox text-blue-600"><span class="ml-2 text-gray-700">Administrador IM</span></label>
+        </div>
+      </div>
+
+      <!-- Sublista dependiente de Técnicos -->
+      <div id="sublistaTecnicos" class="hidden mt-3 p-3 bg-gray-50 border border-gray-300 rounded-lg">
+        <h3 class="text-md font-semibold text-gray-800 mb-2">Opciones de Técnicos</h3>
+        <div class="flex flex-col space-y-1">
+          <label class="inline-flex items-center"><input type="checkbox" value="Ténico AV (Audio-Videos)"
+              class="form-checkbox text-blue-600"><span class="ml-2 text-gray-700">Ténico AV
+              (Audio-Videos)</span></label>
+          <label class="inline-flex items-center"><input type="checkbox" value="Técnico HA (Electrodomésticos)"
+              class="form-checkbox text-blue-600"><span class="ml-2 text-gray-700">Técnico HA
+              (Electrodomésticos)</span></label>
+          <label class="inline-flex items-center"><input type="checkbox"
+              value="Técnicos MX (Celulares, tablets, Wearables)" class="form-checkbox text-blue-600"><span
+              class="ml-2 text-gray-700">Técnicos MX (Celulares, tablets, Wearables)</span></label>
+          <label class="inline-flex items-center"><input type="checkbox" value="Técnico AC (Aire Acondicionado)"
+              class="form-checkbox text-blue-600"><span class="ml-2 text-gray-700">Técnico AC (Aire
+              Acondicionado)</span></label>
+          <label class="inline-flex items-center"><input type="checkbox" value="Técnico IT (PCs)"
+              class="form-checkbox text-blue-600"><span class="ml-2 text-gray-700">Técnico IT (PCs)</span></label>
+        </div>
+      </div>
+
+
+      <!-- Adjuntar PDF con botón personalizado -->
+      <div class="mt-4">
+        <label class="block font-semibold text-gray-800 mb-1">Adjuntar documento (PDF obligatorio)</label>
+        <div class="flex items-center space-x-2">
+          <button type="button" id="add_files_btn"
+            class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-3 py-2 rounded-lg shadow transition">
+            Elegir Archivos
+          </button>
+          <span id="file_names" class="text-sm text-gray-600 italic">Acuerdo de confidencialidad</span>
+        </div>
+        <input type="file" id="gspn_file_input" name="pdf" accept=".pdf" class="hidden" required />
+        <p id="pdf_status" class="text-xs text-gray-500 italic mt-1 hidden"></p>
+      </div>
+
+      <!-- Contador de usuarios -->
+      <div class="text-sm text-gray-600 mb-4 text-center">
+        Usuario <span id="currentUserCount">1</span> de 5
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="mt-6 flex justify-center space-x-4">
+        <button type="submit"
+          class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg transition">
+          Guardar Usuario
+        </button>
+      </div>
+    </form>
+
+    <!-- Resultado -->
+    <div id="resultado" class="mt-6 hidden bg-gray-50 p-4 rounded-lg border border-gray-200"></div>
+  </div>
+
+  <!-- === SCRIPTS === -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const perfilSelect = document.getElementById('perfilSelect');
+      const sublistaPerfil = document.getElementById('sublistaOpciones');
+      const rolesSelect = document.getElementById('rolesSelect');
+      const sublistaRoles = document.getElementById('sublistaRoles');
+      const sublistaTecnicos = document.getElementById('sublistaTecnicos');
+      const formUsuarios = document.getElementById('formUsuarios');
+
+      const storageKey = 'gspn_form_state';
+
+      // --- Helpers para guardar/leer estado ---
+      function buildCheckboxKey(cb) {
+        // Usa el id del contenedor (si existe) y el value para generar una clave estable
+        const container = cb.closest('[id]');
+        const containerId = container ? container.id : 'formUsuarios';
+        return `${containerId}::${cb.value}`;
+      }
+
+      function saveState() {
+        const checkboxes = document.querySelectorAll('#formUsuarios input[type="checkbox"]');
+        const states = {};
+        checkboxes.forEach(cb => {
+          const key = buildCheckboxKey(cb);
+          states[key] = !!cb.checked;
+        });
+        const state = {
+          rolesSelect: rolesSelect.value || '',
+          perfilSelect: perfilSelect.value || '',
+          checkboxes: states
+        };
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(state));
+        } catch (e) {
+          // Silenciar si storage no está disponible
+          console.warn('No se pudo guardar el estado en localStorage', e);
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(storageKey);
+          if (!raw) return;
+          const state = JSON.parse(raw);
+          if (state.rolesSelect) {
+            rolesSelect.value = state.rolesSelect;
+            rolesSelect.dispatchEvent(new Event('change'));
+          }
+          if (state.perfilSelect) {
+            perfilSelect.value = state.perfilSelect;
+            perfilSelect.dispatchEvent(new Event('change'));
+          }
+          if (state.checkboxes) {
+            Object.entries(state.checkboxes).forEach(([key, val]) => {
+              // buscar checkbox correspondiente
+              const parts = key.split('::');
+              const containerId = parts[0];
+              const value = parts.slice(1).join('::');
+              const container = document.getElementById(containerId);
+              if (!container) return;
+              const cb = Array.from(container.querySelectorAll('input[type="checkbox"]')).find(x => x.value === value);
+              if (cb) cb.checked = !!val;
+            });
+          }
+        } catch (e) {
+          console.warn('No se pudo cargar el estado desde localStorage', e);
+        }
+      }
+
+      // --- Sublista Perfil ---
+      const perfilesConSublista = ['administrador', 'admon_partes', 'galaxy_consultant', 'tracking', 'triage', 'tecnico'];
+      perfilSelect.addEventListener('change', function () {
+        if (perfilesConSublista.includes(this.value)) {
+          sublistaPerfil.classList.remove('hidden');
+        } else {
+          // Solo ocultar la sublista; NO desmarcar checkboxes para preservar selección
+          sublistaPerfil.classList.add('hidden');
+        }
+        saveState();
+      });
+
+      // --- Sublista Roles / Técnicos ---
+      rolesSelect.addEventListener('change', function () {
+        // Oculta ambas sublistas por defecto y limpia checkboxes
+        // Solo ocultar las sublistas; NO desmarcar checkboxes para preservar selección
+        const hideOnly = (el) => el.classList.add('hidden');
+        hideOnly(sublistaRoles);
+        hideOnly(sublistaTecnicos);
+
+        // Mostrar la sublista correspondiente
+        if (this.value === 'administrativos') {
+          sublistaRoles.classList.remove('hidden');
+        } else if (this.value === 'tecnicos') {
+          sublistaTecnicos.classList.remove('hidden');
+        }
+        saveState();
+      });
+
+      // --- Guardar cambios de checkboxes ---
+      document.querySelectorAll('#formUsuarios input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => saveState());
+      });
+
+      // --- Botón PDF ---
+      const fileInput = document.getElementById("gspn_file_input");
+      const addFilesBtn = document.getElementById("add_files_btn");
+      const fileNames = document.getElementById("file_names");
+      addFilesBtn.addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", () => {
+        fileNames.textContent = fileInput.files.length > 0
+          ? Array.from(fileInput.files).map(f => f.name).join(", ")
+          : "Acuerdo de confidencialidad";
+      });
+
+      // --- Variables para control de usuarios ---
+      let currentUserCount = 1;
+      const maxUsers = 5;
+      const currentUserCountEl = document.getElementById('currentUserCount');
+
+      // --- Envío Formulario modificado ---
+      document.getElementById('formUsuarios').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        // Verificar si el formulario es válido
+        if (!this.checkValidity()) {
+          showCustomAlert('Por favor complete todos los campos requeridos');
+          return;
+        }
+        
+        const editIndex = this.dataset.editIndex;
+        
+        // Para usuarios nuevos, verificar siempre el PDF
+        if (!editIndex) {
+          // Verificar si se ha seleccionado un archivo PDF
+          if (fileInput.files.length === 0) {
+            showCustomAlert('Debe adjuntar el acuerdo de confidencialidad en formato PDF');
+            return;
+          }
+
+          // Verificar que es un archivo PDF
+          const file = fileInput.files[0];
+          if (!file.type.includes('pdf')) {
+            showCustomAlert('El archivo adjunto debe estar en formato PDF');
+            return;
+          }
+        }
+
+        const formData = new FormData(this);
+
+        // Recolectar datos incluyendo checkboxes
+        const opcionesSeleccionadas = Array.from(document.querySelectorAll('input[name="opciones"]:checked')).map(cb => cb.value);
+        const modulosSeleccionados = Array.from(document.querySelectorAll('input[name="modulos"]:checked')).map(cb => cb.value);
+        const rolesSeleccionados = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+
+        const usuario = {
+          nombre: formData.get('nombre'),
+          correo: formData.get('correo'),
+          nombreAsc: formData.get('nombreasc'),
+          identificacion: formData.get('identificacion'),
+          codigoAsc: formData.get('codigoasc'),
+          ciudad: formData.get('ciudad'),
+          codigoIngeniero: formData.get('codigoingeniero'),
+          perfil: formData.get('perfilselect'),
+          opciones: opcionesSeleccionadas,
+          modulos: modulosSeleccionados,
+          roles: rolesSeleccionados
+        };
+
+        try {
+          // Enviar datos al padre
+          window.parent.postMessage({
+            type: 'usuarioGSPN',
+            usuario: usuario,
+            index: editIndex ? parseInt(editIndex) : null
+          }, '*');
+
+          // Limpia el modo edición
+          delete this.dataset.editIndex;
+
+          // Mostrar mensaje personalizado según sea nuevo o actualización
+          if (editIndex) {
+            showCustomAlert('Usuario actualizado con éxito');
+          } else {
+            showCustomAlert('Usuario guardado con éxito');
+          }
+
+          // Deshabilitar el formulario hasta que se elija agregar otro usuario
+          this.querySelectorAll('input, select, button[type="submit"]').forEach(el => el.disabled = true);
+
+          // Limpiar el estado guardado
+          localStorage.removeItem(storageKey);
+        } catch (error) {
+          console.error('Error al guardar usuario:', error);
+          showCustomAlert('Error al guardar el usuario. Por favor intente nuevamente.');
+          return;
+        }
+
+        // Incrementar contador
+        currentUserCount++;
+        currentUserCountEl.textContent = currentUserCount;
+
+        // Resetear y habilitar formulario
+        this.reset();
+        fileNames.textContent = "Acuerdo de confidencialidad"; // Resetear nombre del archivo
+        this.querySelectorAll('input, select, button[type="submit"]').forEach(el => el.disabled = false);
+
+        fileInput.value = ""; // Limpiar input file
+
+        // Ocultar el botón de guardar si llegamos al máximo
+        if (currentUserCount > maxUsers) {
+          this.querySelector('button[type="submit"]').classList.add('hidden');
+        }
+
+        // Ocultar todas las sublistas
+        sublistperfil.classList.add('hidden');
+        sublistaRoles.classList.add('hidden');
+        sublistaTecnicos.classList.add('hidden');
+
+        // Scroll al inicio del formulario
+        this.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Cargar estado al iniciar
+      loadState();
+      
+      // Botón de cerrar en iframe - asegurarnos que esté bien configurado
+      document.getElementById('iframe_close_btn').addEventListener('click', function() {
+        window.parent.postMessage({type: 'cerrarModal'}, '*');
+      });
+
+      // Listener para recibir mensaje de edición desde la ventana padre
+      window.addEventListener('message', function(event) {
+        if (event.data.type === 'editarUsuarioGSPN') {
+          const usuario = event.data.usuario;
+          const index = event.data.index;
+          
+          // Marcar el formulario en modo edición
+          formUsuarios.dataset.editIndex = index;
+          
+          // Llenar los campos del formulario con los datos del usuario
+          document.querySelector('[name="nombreasc"]').value = usuario.nombreAsc || '';
+          document.querySelector('[name="correo"]').value = usuario.correo || '';
+          document.querySelector('[name="nombre"]').value = usuario.nombre || '';
+          document.querySelector('[name="identificacion"]').value = usuario.identificacion || '';
+          document.querySelector('[name="codigoasc"]').value = usuario.codigoAsc || '';
+          document.querySelector('[name="ciudad"]').value = usuario.ciudad || '';
+          document.querySelector('[name="codigoingeniero"]').value = usuario.codigoIngeniero || '';
+          
+          // Seleccionar perfil y disparar su evento change
+          if (usuario.perfil) {
+            perfilSelect.value = usuario.perfil;
+            perfilSelect.dispatchEvent(new Event('change'));
+          }
+          
+          // Seleccionar opciones del perfil
+          if (usuario.opciones && usuario.opciones.length > 0) {
+            document.querySelectorAll('input[name="opciones"]').forEach(cb => {
+              cb.checked = usuario.opciones.includes(cb.value);
+            });
+          }
+          
+          // Seleccionar módulos
+          if (usuario.modulos && usuario.modulos.length > 0) {
+            document.querySelectorAll('input[name="modulos"]').forEach(cb => {
+              cb.checked = usuario.modulos.includes(cb.value);
+            });
+          }
+          
+          // Seleccionar rol administrativo o técnico basado en los roles
+          if (usuario.roles && usuario.roles.length > 0) {
+            // Determinar si es administrativo o técnico basado en los roles
+            const esAdministrativo = usuario.roles.some(rol => 
+              ['Administrador ASC', 'Administrador Partes', 'Cobros Garantías', 
+               'Tracking Triage', 'In Shop Service', 'Administrador IM'].includes(rol)
+            );
+            
+            const esTecnico = usuario.roles.some(rol => 
+              ['Ténico AV (Audio-Videos)', 'Técnico HA (Electrodomésticos)', 
+               'Técnicos MX (Celulares, tablets, Wearables)', 'Técnico AC (Aire Acondicionado)', 
+               'Técnico IT (PCs)'].includes(rol)
+            );
+            
+            if (esAdministrativo) {
+              rolesSelect.value = 'administrativos';
+              rolesSelect.dispatchEvent(new Event('change'));
+              
+              // Marcar los checkboxes de roles administrativos
+              document.querySelectorAll('#sublistaRoles input[type="checkbox"]').forEach(cb => {
+                cb.checked = usuario.roles.includes(cb.value);
+              });
+            } else if (esTecnico) {
+              rolesSelect.value = 'tecnicos';
+              rolesSelect.dispatchEvent(new Event('change'));
+              
+              // Marcar los checkboxes de roles técnicos
+              document.querySelectorAll('#sublistaTecnicos input[type="checkbox"]').forEach(cb => {
+                cb.checked = usuario.roles.includes(cb.value);
+              });
+            }
+          }
+          
+          // Quitar required del PDF en modo edición ya que no es necesario volver a subirlo
+          fileInput.removeAttribute('required');
+          
+          // Agregar un mensaje informativo sobre el PDF
+          fileNames.textContent = "PDF ya cargado (no es necesario subir de nuevo)";
+          fileNames.classList.add('text-green-600');
+          
+          // Actualizar UI para modo edición
+          document.querySelector('button[type="submit"]').textContent = 'Actualizar Usuario';
+        }
+      });
+    });
+  </script>
+
+  <!-- Modal de alertas personalizado -->
+  <div id="customAlertModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-lg shadow-md max-w-md w-full">
+      <div class="text-center">
+        <p id="alertMessage" class="text-lg text-gray-700 mb-4"></p>
+        <button id="alertOkBtn" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+          Aceptar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Función de alerta personalizada
+      function showCustomAlert(message) {
+        const alertModal = document.getElementById('customAlertModal');
+        const alertMessage = document.getElementById('alertMessage');
+        const alertOkBtn = document.getElementById('alertOkBtn');
+        
+        // Configurar mensaje
+        alertMessage.textContent = message;
+        
+        // Mostrar modal
+        alertModal.classList.remove('hidden');
+        alertModal.classList.add('flex');
+        
+        // Configurar botón OK
+        alertOkBtn.focus();
+        alertOkBtn.onclick = () => {
+          alertModal.classList.remove('flex');
+          alertModal.classList.add('hidden');
+        };
+        
+        // También cerrar con ESC
+        document.addEventListener('keydown', function closeOnEsc(e) {
+          if (e.key === 'Escape') {
+            alertModal.classList.remove('flex');
+            alertModal.classList.add('hidden');
+            document.removeEventListener('keydown', closeOnEsc);
+          }
+        });
+      }
+      
+      // Modificar las partes donde se usan alertas
+      document.getElementById('formUsuarios').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        // Verificar si el formulario es válido
+        if (!this.checkValidity()) {
+          showCustomAlert('Por favor complete todos los campos requeridos');
+          return;
+        }
+        
+        const editIndex = this.dataset.editIndex;
+        
+        // Para usuarios nuevos, verificar siempre el PDF
+        if (!editIndex) {
+          // Verificar si se ha seleccionado un archivo PDF
+          if (fileInput.files.length === 0) {
+            showCustomAlert('Debe adjuntar el acuerdo de confidencialidad en formato PDF');
+            return;
+          }
+
+          // Verificar que es un archivo PDF
+          const file = fileInput.files[0];
+          if (!file.type.includes('pdf')) {
+            showCustomAlert('El archivo adjunto debe estar en formato PDF');
+            return;
+          }
+        }
+
+        const formData = new FormData(this);
+
+        // Recolectar datos incluyendo checkboxes
+        const opcionesSeleccionadas = Array.from(document.querySelectorAll('input[name="opciones"]:checked')).map(cb => cb.value);
+        const modulosSeleccionados = Array.from(document.querySelectorAll('input[name="modulos"]:checked')).map(cb => cb.value);
+        const rolesSeleccionados = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+
+        const usuario = {
+          nombre: formData.get('nombre'),
+          correo: formData.get('correo'),
+          nombreAsc: formData.get('nombreasc'),
+          identificacion: formData.get('identificacion'),
+          codigoAsc: formData.get('codigoasc'),
+          ciudad: formData.get('ciudad'),
+          codigoIngeniero: formData.get('codigoingeniero'),
+          perfil: formData.get('perfilselect'),
+          opciones: opcionesSeleccionadas,
+          modulos: modulosSeleccionados,
+          roles: rolesSeleccionados
+        };
+
+        try {
+          // Enviar datos al padre
+          window.parent.postMessage({
+            type: 'usuarioGSPN',
+            usuario: usuario,
+            index: editIndex ? parseInt(editIndex) : null
+          }, '*');
+
+          // Limpia el modo edición
+          delete this.dataset.editIndex;
+
+          // Mostrar mensaje personalizado según sea nuevo o actualización
+          if (editIndex) {
+            showCustomAlert('Usuario actualizado con éxito');
+          } else {
+            showCustomAlert('Usuario guardado con éxito');
+          }
+
+          // Deshabilitar el formulario hasta que se elija agregar otro usuario
+          this.querySelectorAll('input, select, button[type="submit"]').forEach(el => el.disabled = true);
+
+          // Limpiar el estado guardado
+          localStorage.removeItem(storageKey);
+        } catch (error) {
+          console.error('Error al guardar usuario:', error);
+          showCustomAlert('Error al guardar el usuario. Por favor intente nuevamente.');
+          return;
+        }
+
+        // Incrementar contador
+        currentUserCount++;
+        currentUserCountEl.textContent = currentUserCount;
+
+        // Resetear y habilitar formulario
+        this.reset();
+        fileNames.textContent = "Acuerdo de confidencialidad"; // Resetear nombre del archivo
+        this.querySelectorAll('input, select, button[type="submit"]').forEach(el => el.disabled = false);
+
+        fileInput.value = ""; // Limpiar input file
+
+        // Ocultar el botón de guardar si llegamos al máximo
+        if (currentUserCount > maxUsers) {
+          this.querySelector('button[type="submit"]').classList.add('hidden');
+        }
+
+        // Ocultar todas las sublistas
+        sublistperfil.classList.add('hidden');
+        sublistaRoles.classList.add('hidden');
+        sublistaTecnicos.classList.add('hidden');
+
+        // Scroll al inicio del formulario
+        this.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+
+</body>
+</html>
